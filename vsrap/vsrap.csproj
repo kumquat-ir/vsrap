@@ -38,6 +38,10 @@
       <Private>false</Private>
       <HintPath>$(GameDllPath)/Assembly-CSharp.dll</HintPath>
     </Reference>
+    <Reference Include="UnityEngine.UI">
+      <Private>false</Private>
+      <HintPath>$(GameDllPath)/UnityEngine.UI.dll</HintPath>
+    </Reference>
     <!-- VSR does not ship these system libs that AP.NET requires, so we need to include them ourselves -->
     <Reference Include="System.Data">
       <Private>true</Private>

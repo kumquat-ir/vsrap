@@ -33,6 +33,8 @@ public class CheckHandler {
         else {
             VSRAP.logger.LogWarning($"Recieved unknown item {id}!");
         }
+
+        MapData.invalidate();
     }
 
     private static void sendCheck(long check) {

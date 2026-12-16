@@ -6,6 +6,7 @@ using Archipelago.MultiClient.Net;
 using Archipelago.MultiClient.Net.Enums;
 using Archipelago.MultiClient.Net.Helpers;
 using Archipelago.MultiClient.Net.Models;
+using Newtonsoft.Json.Linq;
 
 namespace vsrap;
 
@@ -14,6 +15,7 @@ public class APSession {
     public static APSaveData currentSave = null;
     public static Dictionary<long, ScoutedItemInfo> uncollectedLocationInfo = null;
     public static Dictionary<long, int> sessionRecievedMultiples = new();
+    public static Dictionary<string, object> options = new();
 
     public static void connect() {
         if (SaveDataPatches.loadError != null) {
@@ -68,6 +70,14 @@ public class APSession {
         VSRAP.logger.LogInfo("Connected!");
 
         Notifications.queueNotification($"Connected to {currentSave.connection.address}!");
+
+        options = ((JObject) session.DataStorage.GetSlotData()["options"]).ToObject<Dictionary<string, object>>();
+        VSRAP.logger.LogInfo("Slot options: ");
+        foreach (var option in options) {
+            VSRAP.logger.LogInfo("  " + option);
+        }
+
+        MapData.invalidate();
 
         IEnumerable<long> locationsNotOnServer =
             currentSave.checkedLocations.Where(id =>
