@@ -49,11 +49,16 @@ public class CheckHandler {
                 }
             }
         }
+
+        MapData.invalidate();
     }
 
     public static void externalCollectLocation(long id) {
         // this is from a !collect or /send_location, the item has already been sent
         APSession.currentSave.checkedLocations.Add(id);
+
+        // just in case
+        MapData.invalidate();
     }
 
 

@@ -84,52 +84,52 @@ public class MapData {
             !found(221) && region("Solatia") && true,
         [(25, 30)] = () =>
             !found(222) && region("Upper Mountain") && (region("Ship") && region("First Puzzle Solution") && region("Past First Puzzle") && region("Endoplanetary Shield") && region("Power Area") && region("Griger's Base (Top)") && region("Underwater") && region("Orb A") && region("Claw Bounce Area") && region("Floatlands Entry") && region("Solatia Run") && region("Mountain Chamber") && region("Mountain Fall") && region("Warehouse") && (entrance(("Warehouse", "Hot Water Area")) && entrance(("Hot Water Area", "Endoplanetary Shield")) && entrance(("Endoplanetary Shield", "Past First Puzzle"))) && region("Mountaintop")) ||
-            !found(407) && region("Upper Mountain") && true,
+            !found(407) && option("add_physical", true) && region("Upper Mountain") && true,
         [(32, 12)] = () =>
             !found(223) && region("Orb D") && true ||
-            !found(411) && region("Orb D") && true,
+            !found(411) && option("add_physical", true) && region("Orb D") && true,
         [(11, 20)] = () =>
             !found(224) && region("Ship") && (Vars.abilityKnown(Decryptor.ID.STRIP_SUIT)),
         [(15, 21)] = () =>
-            !found(300) && region("Ship") && true,
+            !found(300) && option("add_ambushes", true) && region("Ship") && true,
         [(21, 20)] = () =>
-            !found(301) && region("Ship") && true,
+            !found(301) && option("add_ambushes", true) && region("Ship") && true,
         [(10, 16)] = () =>
-            !found(302) && region("Power Area") && true,
+            !found(302) && option("add_ambushes", true) && region("Power Area") && true,
         [(6, 18)] = () =>
-            !found(303) && region("Under Beach") && true,
+            !found(303) && option("add_ambushes", true) && region("Under Beach") && true,
         [(24, 14)] = () =>
-            !found(304) && region("Pre-Spin Dodge") && true,
+            !found(304) && option("add_ambushes", true) && region("Pre-Spin Dodge") && true,
         [(17, 14)] = () =>
-            !found(305) && region("Griger's Base (Right)") && ((Vars.abilityKnown(Decryptor.ID.SPIN_DODGE)) && ((Vars.abilityKnown(Decryptor.ID.CHARGE_SHOT)) || (Vars.abilityKnown(Decryptor.ID.ENERGY_CLAW) && Vars.abilityKnown(Decryptor.ID.CLAW_BREAKS_CHARGE_SHOT)))),
+            !found(305) && option("add_ambushes", true) && region("Griger's Base (Right)") && ((Vars.abilityKnown(Decryptor.ID.SPIN_DODGE)) && ((Vars.abilityKnown(Decryptor.ID.CHARGE_SHOT)) || (Vars.abilityKnown(Decryptor.ID.ENERGY_CLAW) && Vars.abilityKnown(Decryptor.ID.CLAW_BREAKS_CHARGE_SHOT)))),
         [(14, 11)] = () =>
-            !found(306) && region("Griger's Base (Bottom Left)") && ((Vars.abilityKnown(Decryptor.ID.SPIN_DODGE)) && ((Vars.abilityKnown(Decryptor.ID.CHARGE_SHOT)) || (Vars.abilityKnown(Decryptor.ID.ENERGY_CLAW) && Vars.abilityKnown(Decryptor.ID.CLAW_BREAKS_CHARGE_SHOT)))),
+            !found(306) && option("add_ambushes", true) && region("Griger's Base (Bottom Left)") && ((Vars.abilityKnown(Decryptor.ID.SPIN_DODGE)) && ((Vars.abilityKnown(Decryptor.ID.CHARGE_SHOT)) || (Vars.abilityKnown(Decryptor.ID.ENERGY_CLAW) && Vars.abilityKnown(Decryptor.ID.CLAW_BREAKS_CHARGE_SHOT)))),
         [(5, 8)] = () =>
-            !found(307) && region("Underwater") && true,
+            !found(307) && option("add_ambushes", true) && region("Underwater") && true,
         [(12, 9)] = () =>
-            !found(308) && region("Claw Bounce Area") && ((Vars.abilityKnown(Decryptor.ID.SPIN_DODGE)) && ((Vars.abilityKnown(Decryptor.ID.CHARGE_SHOT)) || (Vars.abilityKnown(Decryptor.ID.ENERGY_CLAW) && Vars.abilityKnown(Decryptor.ID.CLAW_BREAKS_CHARGE_SHOT)))),
+            !found(308) && option("add_ambushes", true) && region("Claw Bounce Area") && ((Vars.abilityKnown(Decryptor.ID.SPIN_DODGE)) && ((Vars.abilityKnown(Decryptor.ID.CHARGE_SHOT)) || (Vars.abilityKnown(Decryptor.ID.ENERGY_CLAW) && Vars.abilityKnown(Decryptor.ID.CLAW_BREAKS_CHARGE_SHOT)))),
         [(12, 27)] = () =>
-            !found(309) && region("Floatlands Ambush") && true,
+            !found(309) && option("add_ambushes", true) && region("Floatlands Ambush") && true,
         [(20, 19)] = () =>
-            !found(400) && region("Ship") && true,
+            !found(400) && option("add_physical", true) && region("Ship") && true,
         [(23, 14)] = () =>
-            !found(401) && region("Pre-Spin Dodge") && ((Vars.abilityKnown(Decryptor.ID.CHARGE_SHOT)) || (Vars.abilityKnown(Decryptor.ID.ENERGY_CLAW) && Vars.abilityKnown(Decryptor.ID.CLAW_BREAKS_CHARGE_SHOT))),
+            !found(401) && option("add_physical", true) && region("Pre-Spin Dodge") && ((Vars.abilityKnown(Decryptor.ID.CHARGE_SHOT)) || (Vars.abilityKnown(Decryptor.ID.ENERGY_CLAW) && Vars.abilityKnown(Decryptor.ID.CLAW_BREAKS_CHARGE_SHOT))),
         [(9, 30)] = () =>
-            !found(402) && region("Upper Floatlands") && true,
+            !found(402) && option("add_physical", true) && region("Upper Floatlands") && true,
         [(31, 8)] = () =>
-            !found(403) && region("Warehouse") && true,
+            !found(403) && option("add_physical", true) && region("Warehouse") && true,
         [(7, 21)] = () =>
-            !found(404) && region("Left of Ship") && true,
+            !found(404) && option("add_physical", true) && region("Left of Ship") && true,
         [(9, 14)] = () =>
-            !found(405) && region("Griger's Base (Left)") && (Vars.abilityKnown(Decryptor.ID.WALL_RUN) || Vars.abilityKnown(Decryptor.ID.SPIN_DODGE)),
+            !found(405) && option("add_physical", true) && region("Griger's Base (Left)") && (Vars.abilityKnown(Decryptor.ID.WALL_RUN) || Vars.abilityKnown(Decryptor.ID.SPIN_DODGE)),
         [(29, 22)] = () =>
-            !found(406) && region("Mountain Fall") && true,
+            !found(406) && option("add_physical", true) && region("Mountain Fall") && true,
         [(6, 10)] = () =>
-            !found(408) && region("Orb A") && ((Vars.abilityKnown(Decryptor.ID.SPIN_DODGE)) || (Vars.abilityKnown(Decryptor.ID.SPEED_BOOST) && Vars.abilityKnown(Decryptor.ID.WALL_RUN))),
+            !found(408) && option("add_physical", true) && region("Orb A") && ((Vars.abilityKnown(Decryptor.ID.SPIN_DODGE)) || (Vars.abilityKnown(Decryptor.ID.SPEED_BOOST) && Vars.abilityKnown(Decryptor.ID.WALL_RUN))),
         [(10, 28)] = () =>
-            !found(409) && region("Orb B") && ((Vars.abilityKnown(Decryptor.ID.SPIN_DODGE)) || entrance(("Upper Floatlands", "Orb B")) || (Vars.abilityKnown(Decryptor.ID.SPEED_BOOST) && Vars.abilityKnown(Decryptor.ID.WALL_RUN))),
+            !found(409) && option("add_physical", true) && region("Orb B") && ((Vars.abilityKnown(Decryptor.ID.SPIN_DODGE)) || entrance(("Upper Floatlands", "Orb B")) || (Vars.abilityKnown(Decryptor.ID.SPEED_BOOST) && Vars.abilityKnown(Decryptor.ID.WALL_RUN))),
         [(26, 22)] = () =>
-            !found(410) && region("Orb C") && ((Vars.abilityKnown(Decryptor.ID.WALL_RUN)) || (Vars.abilityKnown(Decryptor.ID.SPIN_DODGE) && Vars.abilityKnown(Decryptor.ID.SPIN_DOUBLE)) || (option("hard_logic", true) && (Vars.abilityKnown(Decryptor.ID.SPIN_DODGE)))),
+            !found(410) && option("add_physical", true) && region("Orb C") && ((Vars.abilityKnown(Decryptor.ID.WALL_RUN)) || (Vars.abilityKnown(Decryptor.ID.SPIN_DODGE) && Vars.abilityKnown(Decryptor.ID.SPIN_DOUBLE)) || (option("hard_logic", true) && (Vars.abilityKnown(Decryptor.ID.SPIN_DODGE)))),
         [(24, 36)] = () =>
             region("Mountaintop") && true,
     };
