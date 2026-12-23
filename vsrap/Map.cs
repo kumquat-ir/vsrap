@@ -36,7 +36,7 @@ public class Map {
         return itemSprite;
     }
 
-    private static Sprite getUnreachableFoundItemSprite() {
+    private static Sprite getUnreachableItemSprite() {
         if (foundItemSprite == null) {
             foundItemSprite = makeSprite(new Color32(191, 191, 191, 255), new Color32(217, 217, 217, 255));
         }
@@ -47,7 +47,7 @@ public class Map {
     [HarmonyPatch(typeof(MapUI), "Awake")]
     [HarmonyPostfix]
     public static void mapInit() {
-        MapUI.instance.iconDecryptorGameObject.GetComponent<Image>().sprite = getUnreachableFoundItemSprite();
+        MapUI.instance.iconDecryptorGameObject.GetComponent<Image>().sprite = getUnreachableItemSprite();
         MapUI.instance.iconDecryptorGameObject.GetComponent<MapIcon>().foundSprite = getReachableItemSprite();
         MapUI.instance.iconDecryptorGameObject.GetComponent<MapIcon>().canBeFound = true;
     }
