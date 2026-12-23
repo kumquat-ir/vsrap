@@ -60,7 +60,7 @@ public class Map {
                 MapUI.instance.removeIcon(MapUI.Icon.DECRYPTOR, location.Item1, location.Item2);
             }
 
-            if (MapData.locationCompleted(location)) {
+            if (!VSRAP.enableMapTracker.Value || MapData.locationCompleted(location)) {
                 continue;
             }
 

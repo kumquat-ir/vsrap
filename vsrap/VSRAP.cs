@@ -12,6 +12,7 @@ namespace vsrap;
 public class VSRAP : BaseUnityPlugin {
     internal static ManualLogSource logger;
     public static ConfigEntry<bool> enableDebugScreen;
+    public static ConfigEntry<bool> enableMapTracker;
 
     private void Awake() {
         logger = base.Logger;
@@ -24,6 +25,11 @@ public class VSRAP : BaseUnityPlugin {
                                         "Enable the in-game debug menu. When enabled, End toggles the menu, Page Up/Down navigate, and Numpad * performs actions.");
         Vars.debugScreen = enableDebugScreen.Value;
         enableDebugScreen.SettingChanged += setDebugScreen;
+
+        enableMapTracker = Config.Bind("General",
+                                       "EnableMapTracker",
+                                       true,
+                                       "Enable the in-game map tracker. Reachable locations are purple, unreachable locations are grey, and collected locations are not shown.");
     }
 
     private static void setDebugScreen(object sender, EventArgs args) {
