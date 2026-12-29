@@ -1,9 +1,11 @@
 using System;
+using System.IO;
 using System.Linq;
 using System.Collections.Generic;
 using System.Reflection.Emit;
 using System.Text;
 using HarmonyLib;
+using UnityEngine;
 
 namespace vsrap;
 
@@ -23,7 +25,8 @@ public class APSaveData {
 
 [HarmonyPatch]
 public class SaveDataPatches {
-    private static string sentinel = "-- Archipelago Data --";
+    private static string sentinel = "-- Archipelago Data v2 --";
+    private static string oldSentinel = "-- Archipelago Data --";
     public static string loadError = null;
 
     [HarmonyPatch(typeof(Vars), "saveDataToString")]
@@ -74,12 +77,37 @@ public class SaveDataPatches {
         APSession.currentSave = save;
     }
 
-    static StringBuilder addSaveData(StringBuilder builder) {
+    [HarmonyPatch(typeof(Vars), nameof(Vars.loadData))]
+    [HarmonyPatch(typeof(Vars), nameof(Vars.saveData))]
+    [HarmonyPatch(typeof(Vars), nameof(Vars.deleteData))]
+    [HarmonyPatch(typeof(FileSelectScreen), nameof(FileSelectScreen.saveToQuickdata))]
+    [HarmonyPatch(typeof(FileSelectScreen), nameof(FileSelectScreen.removeFromQuickdata))]
+    [HarmonyPatch(typeof(FileSelectScreen), "createFileSelects")]
+    [HarmonyTranspiler]
+    static IEnumerable<CodeInstruction> patchSaveLocation(IEnumerable<CodeInstruction> insns) {
+        return new CodeMatcher(insns)
+            .MatchForward(false, new CodeMatch(OpCodes.Call, AccessTools.Method(typeof(Application), "get_" + nameof(Application.persistentDataPath))))
+            .Repeat(match => match.SetOperandAndAdvance(AccessTools.Method(typeof(SaveDataPatches), nameof(SaveDataPatches.apDataPath))))
+            .InstructionEnumeration();
+    }
+
+    private static string apDataPath() {
+        string dir = Application.persistentDataPath + "/archipelago";
+        if (!Directory.Exists(dir)) {
+            Directory.CreateDirectory(dir);
+        }
+        return dir;
+    }
+
+    private static StringBuilder addSaveData(StringBuilder builder) {
         builder.AppendLine(sentinel);
 
         APSaveData save = APSession.currentSave;
         APConnectionData conn = save.connection;
-        builder.AppendLine($"{conn.address},{conn.port},{conn.slot},{conn.password}");
+        builder.AppendLine(conn.address);
+        builder.AppendLine(conn.port.ToString());
+        builder.AppendLine(conn.slot);
+        builder.AppendLine(conn.password);
         builder.AppendLine(String.Join(",", save.checkedLocations));
         builder.AppendLine(String.Join(",", save.receivedItems));
         builder.AppendLine(String.Join(",", save.recievedMultiples.Select(entry => $"{entry.Key}:{entry.Value}")));
@@ -87,30 +115,43 @@ public class SaveDataPatches {
         return builder;
     }
 
-    static void readLoadedData(string[] data) {
+    private static void readLoadedData(string[] data) {
         int baseIndex = 22;
-        if (data.Length <= baseIndex + 4 || data[baseIndex] != sentinel) {
+        bool oldData = false;
+        if (data.Length >= baseIndex + 4 && data[baseIndex] == oldSentinel) {
+            oldData = true;
+        }
+        else if (data.Length <= baseIndex + 7 || data[baseIndex] != sentinel) {
             loadError = "Cannot load vanilla saves!";
             return;
         }
 
         APSaveData save = new();
 
-        string[] connectionInfo = data[baseIndex + 1].Split(',');
-        save.connection.address = connectionInfo[0];
-        save.connection.port = int.Parse(connectionInfo[1]);
-        save.connection.slot = connectionInfo[2];
-        save.connection.password = connectionInfo[3];
+        if (oldData) {
+            string[] connectionInfo = data[baseIndex + 1].Split(',');
+            save.connection.address = connectionInfo[0];
+            save.connection.port = int.Parse(connectionInfo[1]);
+            save.connection.slot = connectionInfo[2];
+            save.connection.password = connectionInfo[3];
+            baseIndex -= 3;
+        }
+        else {
+            save.connection.address = data[baseIndex + 1];
+            save.connection.port = int.Parse(data[baseIndex + 2]);
+            save.connection.slot = data[baseIndex + 3];
+            save.connection.password = data[baseIndex + 4];
+        }
 
-        save.checkedLocations = new HashSet<long>(data[baseIndex + 2]
+        save.checkedLocations = new HashSet<long>(data[baseIndex + 5]
                                                   .Split(',')
                                                   .Where(id => !String.IsNullOrWhiteSpace(id))
                                                   .Select(id => long.Parse(id)));
-        save.receivedItems = new HashSet<long>(data[baseIndex + 3]
+        save.receivedItems = new HashSet<long>(data[baseIndex + 6]
                                                .Split(',')
                                                .Where(id => !String.IsNullOrWhiteSpace(id))
                                                .Select(id => long.Parse(id)));
-        save.recievedMultiples = data[baseIndex + 4]
+        save.recievedMultiples = data[baseIndex + 7]
             .Split(',')
             .Where(id => !String.IsNullOrWhiteSpace(id))
             .Select(str => str.Split(':'))
