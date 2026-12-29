@@ -4,6 +4,7 @@ using HarmonyLib;
 using UnityEngine;
 
 namespace vsrap;
+using static UIUtil;
 
 public class ConnectionInfoDialog : MonoBehaviour {
     private enum Selection {
@@ -36,28 +37,6 @@ public class ConnectionInfoDialog : MonoBehaviour {
         }
 
         selection = newSelection;
-    }
-
-    private static GlyphBox createGlyphBox(string text, string gameObjectName, FileSelectScreen parent, GameObject dialog, int width = 0, int height = 0) {
-        // begin the magical incantation of "make GlyphBox work without inspector-set fields"
-        if (width == 0) {
-            width = text.Length + 1; // the text -> lines function is slightly buggy if the text has no spaces and length == width, so we need to +1 here
-        }
-        if (height == 0) {
-            height = Mathf.Min(text.Split('\n').Length, 1);
-        }
-        ConnectionInfoPatches.nextGlyphBoxSize = (width, height);
-        GameObject glyphBoxObject = new GameObject(gameObjectName, typeof(RectTransform));
-        glyphBoxObject.layer = parent.gameObject.layer;
-        glyphBoxObject.AddComponent<GlyphBox>();
-        glyphBoxObject.transform.SetParent(dialog.transform, false);
-        glyphBoxObject.transform.localScale = new Vector3(2f, 2f, 1f);
-        GlyphBox glyphBox = glyphBoxObject.GetComponent<GlyphBox>();
-        glyphBox.alignment = GlyphBox.Alignment.CENTER;
-        glyphBox.setColor(PauseScreen.DEFAULT_COLOR);
-        glyphBox.setPlainText(text);
-        glyphBox.makeAllCharsInvisible();
-        return glyphBox;
     }
 
     public static void layoutDialog(FileSelectScreen parent) {
@@ -279,9 +258,6 @@ public class ConnectionInfoDialog : MonoBehaviour {
 
 [HarmonyPatch]
 public class ConnectionInfoPatches {
-    private static int glyphsID;
-    public static (int, int)? nextGlyphBoxSize = null;
-
     [HarmonyPatch(typeof(FileSelectScreen), "Update")]
     [HarmonyTranspiler]
     static IEnumerable<CodeInstruction> addUpdateHandler(IEnumerable<CodeInstruction> insns, ILGenerator generator) {
@@ -321,7 +297,6 @@ public class ConnectionInfoPatches {
     [HarmonyPatch(typeof(FileSelectScreen), "Awake")]
     [HarmonyPostfix]
     static void awake(FileSelectScreen __instance) {
-        glyphsID = GameObject.Find("GlyphBox").GetInstanceID();
         ConnectionInfoDialog.layoutDialog(__instance);
     }
 
@@ -329,22 +304,6 @@ public class ConnectionInfoPatches {
     [HarmonyPostfix]
     static void destroy() {
         ConnectionInfoDialog.destroy();
-    }
-
-    [HarmonyPatch(typeof(GlyphBox), "Awake")]
-    [HarmonyPrefix]
-    static void ensureGlyphs(GlyphBox __instance) {
-        if (__instance.glyphGameObjects == null) {
-            __instance.glyphGameObjects = ((GameObject) Resources.InstanceIDToObject(glyphsID)).GetComponent<GlyphBox>().glyphGameObjects;
-        }
-        if (__instance.defaultStyle == null) {
-            __instance.defaultStyle = new();
-        }
-        if (nextGlyphBoxSize.HasValue) {
-            __instance.width = nextGlyphBoxSize.Value.Item1;
-            __instance.height = nextGlyphBoxSize.Value.Item2;
-            nextGlyphBoxSize = null;
-        }
     }
 
     [HarmonyPatch(typeof(FileSelectScreen), "whiteScreenTransition")]
