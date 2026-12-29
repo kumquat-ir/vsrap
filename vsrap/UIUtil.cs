@@ -34,20 +34,20 @@ public class UIUtil {
 
 [HarmonyPatch]
 public class UIUtilPatches {
-    private static int glyphsID;
+    private static GameObject[] glyphGameObjects = null;
     public static (int, int)? nextGlyphBoxSize = null;
 
     [HarmonyPatch(typeof(TitleScreen), "Awake")]
     [HarmonyPrefix]
     static void awake(FileSelectScreen __instance) {
-        glyphsID = GameObject.Find("GlyphBox").GetInstanceID();
+        glyphGameObjects = GameObject.Find("GlyphBox").GetComponent<GlyphBox>().glyphGameObjects;
     }
 
     [HarmonyPatch(typeof(GlyphBox), "Awake")]
     [HarmonyPrefix]
     static void ensureGlyphs(GlyphBox __instance) {
         if (__instance.glyphGameObjects == null) {
-            __instance.glyphGameObjects = ((GameObject) Resources.InstanceIDToObject(glyphsID)).GetComponent<GlyphBox>().glyphGameObjects;
+            __instance.glyphGameObjects = glyphGameObjects;
         }
         if (__instance.defaultStyle == null) {
             __instance.defaultStyle = new();
@@ -58,5 +58,4 @@ public class UIUtilPatches {
             nextGlyphBoxSize = null;
         }
     }
-
 }
